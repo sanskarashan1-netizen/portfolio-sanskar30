@@ -61,7 +61,7 @@ export default function About() {
           }
         }
       `}</style>
-      
+
       <main style={mainStyles}>
         <Navbar currentPage="about" />
         <div style={containerStyles}>
@@ -129,7 +129,7 @@ export default function About() {
                   Sanskar Ashan
                 </div>
               </div>
-              
+
               <div style={{
                 marginTop: '2rem',
                 textAlign: 'center'
@@ -169,8 +169,8 @@ export default function About() {
                   color: '#e0e0e0',
                   marginBottom: '1.5rem'
                 }}>
-                  I'm currently pursuing B.Voc in Artificial Intelligence & Machine Learning, 
-                  diving deep into the fascinating world of AI technologies. This journey has 
+                  I'm currently pursuing B.Voc in Artificial Intelligence & Machine Learning,
+                  diving deep into the fascinating world of AI technologies. This journey has
                   opened my eyes to the endless possibilities of intelligent systems and data-driven solutions.
                 </p>
               </div>
@@ -186,7 +186,7 @@ export default function About() {
                 }}>
                   🚀 Technology Journey
                 </h2>
-                
+
                 <div style={{
                   display: 'grid',
                   gap: '1.5rem'
@@ -201,7 +201,7 @@ export default function About() {
                       💻 Frontend Development
                     </h3>
                     <p style={{ color: '#ccc', fontSize: '1rem', lineHeight: '1.6' }}>
-                      Started with HTML, CSS, and JavaScript. Now exploring modern frameworks 
+                      Started with HTML, CSS, and JavaScript. Now exploring modern frameworks
                       like React and Next.js to build dynamic, responsive web applications.
                     </p>
                   </div>
@@ -216,7 +216,7 @@ export default function About() {
                       🎨 UI/UX Design
                     </h3>
                     <p style={{ color: '#ccc', fontSize: '1rem', lineHeight: '1.6' }}>
-                      Mastering Figma to create beautiful, user-centered designs. 
+                      Mastering Figma to create beautiful, user-centered designs.
                       Focus on creating intuitive interfaces that provide excellent user experiences.
                     </p>
                   </div>
@@ -231,7 +231,7 @@ export default function About() {
                       🤖 AI & Machine Learning
                     </h3>
                     <p style={{ color: '#ccc', fontSize: '1rem', lineHeight: '1.6' }}>
-                      Currently learning the fundamentals of AI and ML through my B.Voc program. 
+                      Currently learning the fundamentals of AI and ML through my B.Voc program.
                       Exploring algorithms, data analysis, and the potential of intelligent systems.
                     </p>
                   </div>
@@ -257,8 +257,8 @@ export default function About() {
                   fontSize: '1.1rem',
                   lineHeight: '1.7'
                 }}>
-                  To become a full-stack developer who can seamlessly blend 
-                  beautiful design with powerful AI-driven functionality, 
+                  To become a full-stack developer who can seamlessly blend
+                  beautiful design with powerful AI-driven functionality,
                   creating innovative solutions that make a real impact.
                 </p>
               </div>
