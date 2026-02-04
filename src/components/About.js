@@ -11,13 +11,13 @@ export default function About() {
   const containerStyles = {
     maxWidth: '1200px',
     margin: '0 auto',
-    padding: '4rem 2rem'
+    padding: 'clamp(1.5rem, 4vw, 4rem) clamp(0.5rem, 2vw, 2rem)'
   };
 
   const contentStyles = {
     display: 'grid',
     gridTemplateColumns: '1fr 2fr',
-    gap: '4rem',
+    gap: 'clamp(2rem, 5vw, 4rem)',
     alignItems: 'start',
     marginTop: '2rem'
   };
@@ -59,31 +59,81 @@ export default function About() {
             gap: 2rem !important;
             text-align: center;
           }
+          .photo-section {
+            order: -1;
+          }
+          .about-heading {
+            font-size: clamp(1.8rem, 5vw, 2.5rem) !important;
+          }
+          .about-subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem) !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .container-mobile {
+            padding: 1.5rem 0.5rem !important;
+          }
+          .photo-mobile {
+            width: 200px !important;
+            height: 250px !important;
+          }
+          .about-section {
+            padding: 1rem !important;
+            margin-bottom: 2rem !important;
+          }
+          .about-heading {
+            font-size: 1.6rem !important;
+            margin-bottom: 0.5rem !important;
+          }
+          .about-subtitle {
+            font-size: 0.9rem !important;
+          }
+          .section-heading {
+            font-size: 1.4rem !important;
+            margin-bottom: 1rem !important;
+          }
+          .section-text {
+            font-size: 0.9rem !important;
+            line-height: 1.6 !important;
+          }
+        }
+        @media (max-width: 360px) {
+          .container-mobile {
+            padding: 1rem 0.25rem !important;
+          }
+          .photo-mobile {
+            width: 180px !important;
+            height: 220px !important;
+          }
         }
       `}</style>
 
       <main style={mainStyles}>
         <Navbar currentPage="about" />
-        <div style={containerStyles}>
+        <div style={containerStyles} className="container-mobile">
           <div style={{
             textAlign: 'center',
             marginBottom: '3rem',
             animation: 'fadeInUp 1s ease-out'
           }}>
             <h1 style={{
-              fontSize: '3rem',
+              fontSize: 'clamp(2rem, 6vw, 3rem)',
               fontWeight: '800',
               color: '#ffd700',
               marginBottom: '1rem',
               textShadow: '0 0 20px rgba(255, 215, 0, 0.5)'
-            }}>
+            }}
+            className="about-heading"
+            >
               About Me
             </h1>
             <p style={{
-              fontSize: '1.2rem',
+              fontSize: 'clamp(1rem, 2.5vw, 1.2rem)',
               color: '#4ecdc4',
               fontWeight: '500'
-            }}>
+            }}
+            className="about-subtitle"
+            >
               Get to know more about my journey and passion
             </p>
           </div>

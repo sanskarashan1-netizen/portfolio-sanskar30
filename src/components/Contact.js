@@ -22,6 +22,63 @@ export default function Contact() {
           40% { transform: translateY(-10px); }
           60% { transform: translateY(-5px); }
         }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+          .contact-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+          }
+          .contact-card {
+            min-height: 70px !important;
+            padding: 1.2rem !important;
+          }
+          .contact-heading {
+            font-size: clamp(1.8rem, 5vw, 2.5rem) !important;
+          }
+          .contact-description {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem) !important;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          .contact-container {
+            padding: 1.5rem 0.5rem !important;
+          }
+          .contact-card {
+            min-height: 60px !important;
+            padding: 1rem !important;
+            gap: 1rem !important;
+          }
+          .contact-card h3 {
+            font-size: 1rem !important;
+          }
+          .contact-card p {
+            font-size: 0.85rem !important;
+            word-break: break-all;
+          }
+          .contact-heading {
+            font-size: 1.8rem !important;
+            margin-bottom: 1.5rem !important;
+          }
+          .contact-description {
+            font-size: 0.95rem !important;
+            margin-bottom: 3rem !important;
+          }
+        }
+        
+        @media (max-width: 360px) {
+          .contact-container {
+            padding: 1rem 0.25rem !important;
+          }
+          .contact-card {
+            padding: 0.8rem !important;
+            gap: 0.8rem !important;
+          }
+          .contact-heading {
+            font-size: 1.5rem !important;
+          }
+        }
       `}</style>
       <main style={{
         minHeight: '100vh',
@@ -32,19 +89,23 @@ export default function Contact() {
         <div style={{
           maxWidth: '600px',
           margin: '0 auto',
-          padding: '4rem 2rem',
+          padding: 'clamp(1.5rem, 4vw, 4rem) clamp(0.5rem, 2vw, 2rem)',
           textAlign: 'center'
-        }}>
+        }}
+        className="contact-container"
+        >
           <div style={{
             animation: 'zoomIn 1s ease-out'
           }}>
             <h1 style={{
-              fontSize: '3rem',
+              fontSize: 'clamp(2rem, 6vw, 3rem)',
               marginBottom: '2rem',
               color: 'white',
               fontWeight: '700',
               textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
-            }}>
+            }}
+            className="contact-heading"
+            >
               Get In Touch
             </h1>
           </div>

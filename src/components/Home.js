@@ -25,7 +25,7 @@ export default function Home() {
   const contentStyles = {
     maxWidth: '1000px',
     margin: '0 auto',
-    padding: '4rem 1rem',
+    padding: 'clamp(2rem, 5vw, 4rem) clamp(0.5rem, 2vw, 1rem)',
     textAlign: 'center',
     color: 'white',
     position: 'relative',
@@ -34,11 +34,12 @@ export default function Home() {
   };
 
   const headingStyles = {
-    fontSize: '4.5rem',
+    fontSize: 'clamp(2.5rem, 8vw, 4.5rem)',
     marginBottom: '1.5rem',
     fontWeight: '800',
     color: '#fff',
-    textShadow: '0 0 30px rgba(78, 205, 196, 0.6)'
+    textShadow: '0 0 30px rgba(78, 205, 196, 0.6)',
+    lineHeight: '1.2'
   };
 
   const nameStyles = {
@@ -49,7 +50,7 @@ export default function Home() {
   };
 
   const subtitleStyles = {
-    fontSize: '1.8rem',
+    fontSize: 'clamp(1.2rem, 4vw, 1.8rem)',
     marginBottom: '2rem',
     fontWeight: '400',
     color: '#4ecdc4',
@@ -57,7 +58,7 @@ export default function Home() {
   };
 
   const descriptionStyles = {
-    fontSize: '1.3rem',
+    fontSize: 'clamp(1rem, 3vw, 1.3rem)',
     lineHeight: '1.8',
     maxWidth: '700px',
     margin: '0 auto 5rem auto',
@@ -68,7 +69,7 @@ export default function Home() {
   const skillsContainerStyles = {
     backgroundColor: '#2a2a2a',
     borderRadius: '20px',
-    padding: '3rem',
+    padding: 'clamp(1.5rem, 5vw, 3rem)',
     marginTop: '4rem',
     border: '1px solid #333',
     boxShadow: '0 10px 30px rgba(0, 0, 0, 0.3)'
@@ -76,8 +77,8 @@ export default function Home() {
 
   const skillsGridStyles = {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-    gap: '2.5rem',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+    gap: 'clamp(1rem, 3vw, 2.5rem)',
     marginTop: '3rem'
   };
 
@@ -139,7 +140,7 @@ export default function Home() {
       textAlign: 'left',
       animation: `skillSlideIn 0.6s ease-out ${1.5 + index * 0.1}s both`,
       background: '#333',
-      padding: '1.5rem',
+      padding: 'clamp(1rem, 3vw, 1.5rem)',
       borderRadius: '15px',
       border: `1px solid ${skill.color}40`,
       transition: 'all 0.4s ease',
@@ -148,13 +149,13 @@ export default function Home() {
     };
 
     const skillNameStyles = {
-      fontSize: '1.3rem',
+      fontSize: 'clamp(1rem, 3vw, 1.3rem)',
       fontWeight: '700',
       marginBottom: '1rem',
       color: skill.color,
       display: 'flex',
       alignItems: 'center',
-      gap: '0.8rem',
+      gap: 'clamp(0.5rem, 2vw, 0.8rem)',
       textShadow: `0 0 10px ${skill.color}80`
     };
 
@@ -179,7 +180,7 @@ export default function Home() {
     };
 
     const percentageStyles = {
-      fontSize: '1.1rem',
+      fontSize: 'clamp(0.9rem, 2.5vw, 1.1rem)',
       color: skill.color,
       marginTop: '1rem',
       fontWeight: '600',
@@ -189,6 +190,7 @@ export default function Home() {
     return (
       <div
         style={skillItemStyles}
+        className="skill-item"
         onMouseEnter={(e) => {
           e.currentTarget.style.transform = 'translateY(-10px) scale(1.02)';
           e.currentTarget.style.boxShadow = `0 20px 40px ${skill.color}30`;
@@ -281,12 +283,111 @@ export default function Home() {
             transform: scale(1) rotate(0deg); 
           }
         }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+          .content-padding {
+            padding: 2rem 0.75rem !important;
+          }
+          .skills-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1.5rem !important;
+          }
+          .project-grid {
+            grid-template-columns: 1fr !important;
+            gap: 1rem !important;
+          }
+          .heading-mobile {
+            font-size: clamp(2rem, 7vw, 2.8rem) !important;
+            line-height: 1.1 !important;
+            margin-bottom: 1rem !important;
+          }
+          .subtitle-mobile {
+            font-size: clamp(1rem, 3.5vw, 1.4rem) !important;
+            margin-bottom: 1.5rem !important;
+          }
+          .description-mobile {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem) !important;
+            margin-bottom: 3rem !important;
+            padding: 0 0.5rem;
+          }
+          .skills-container {
+            margin-top: 2rem !important;
+          }
+          .project-section {
+            margin-top: 2rem !important;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          .content-padding {
+            padding: 1.5rem 0.5rem !important;
+          }
+          .skills-container {
+            padding: 1.5rem !important;
+            border-radius: 15px !important;
+            margin-top: 1.5rem !important;
+          }
+          .skill-item {
+            padding: 1rem !important;
+            border-radius: 12px !important;
+          }
+          .project-card {
+            height: 220px !important;
+            border-radius: 15px !important;
+          }
+          .project-card h3 {
+            font-size: clamp(1rem, 4vw, 1.3rem) !important;
+            margin-bottom: 0.5rem !important;
+          }
+          .project-card p {
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem) !important;
+            line-height: 1.4 !important;
+            margin-bottom: 0.8rem !important;
+          }
+          .project-button {
+            padding: 0.4rem 1rem !important;
+            font-size: 0.8rem !important;
+          }
+          .modal-content {
+            max-width: 95% !important;
+            max-height: 85% !important;
+            padding: 0.5rem !important;
+          }
+          .heading-mobile {
+            font-size: clamp(1.8rem, 6vw, 2.2rem) !important;
+            margin-bottom: 0.8rem !important;
+          }
+          .subtitle-mobile {
+            font-size: clamp(0.9rem, 3vw, 1.1rem) !important;
+            margin-bottom: 1rem !important;
+          }
+          .description-mobile {
+            font-size: clamp(0.85rem, 2.2vw, 0.95rem) !important;
+            margin-bottom: 2rem !important;
+            line-height: 1.6 !important;
+          }
+        }
+        
+        @media (max-width: 360px) {
+          .content-padding {
+            padding: 1rem 0.25rem !important;
+          }
+          .heading-mobile {
+            font-size: 1.6rem !important;
+            word-break: break-word;
+          }
+          .skills-container, .project-section {
+            margin-left: 0.25rem !important;
+            margin-right: 0.25rem !important;
+          }
+        }
       `}</style>
       <main style={mainStyles}>
         <div style={{ position: 'relative', zIndex: 10 }}>
           <Navbar currentPage="home" />
-          <div style={contentStyles}>
-            <h1 style={headingStyles}>
+          <div style={contentStyles} className="content-padding">
+            <h1 style={headingStyles} className="heading-mobile">
               Hey 👋, I'm <span style={nameStyles}>Sanskar Ashan</span>
             </h1>
 
@@ -300,11 +401,11 @@ export default function Home() {
               Frontend Developer & UI/UX Designer
             </div>
 
-            <p style={subtitleStyles}>
+            <p style={subtitleStyles} className="subtitle-mobile">
               Currently Learning B.Voc in AI & ML
             </p>
 
-            <p style={descriptionStyles}>
+            <p style={descriptionStyles} className="description-mobile">
               Passionate about creating beautiful user interfaces and seamless user experiences.
               Combining design thinking with modern development technologies to build innovative digital solutions.
             </p>
@@ -319,7 +420,7 @@ export default function Home() {
               }}>
                 🚀 My Skills
               </h2>
-              <div style={skillsGridStyles}>
+              <div style={skillsGridStyles} className="skills-grid">
                 {skills.map((skill, index) => (
                   <SkillBar key={skill.name} skill={skill} index={index} />
                 ))}
@@ -328,7 +429,7 @@ export default function Home() {
 
             <div style={skillsContainerStyles}>
               <h2 style={{
-                fontSize: '2.5rem',
+                fontSize: 'clamp(1.8rem, 5vw, 2.5rem)',
                 fontWeight: '700',
                 marginBottom: '3rem',
                 color: '#fff',
@@ -337,7 +438,8 @@ export default function Home() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: '1rem'
+                gap: 'clamp(0.5rem, 2vw, 1rem)',
+                flexWrap: 'wrap'
               }}>
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="rgba(255,255,255,0.1)" />
@@ -350,13 +452,13 @@ export default function Home() {
               </h2>
               <div style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-                gap: '2rem',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+                gap: 'clamp(1rem, 3vw, 2rem)',
                 marginTop: '2rem'
-              }}>
+              }} className="project-grid">
                 {/* Project Card 1 */}
                 <div style={{
-                  height: '300px',
+                  height: 'clamp(250px, 40vw, 300px)',
                   borderRadius: '20px',
                   overflow: 'hidden',
                   position: 'relative',
@@ -367,6 +469,7 @@ export default function Home() {
                   transition: 'all 0.3s ease',
                   animation: 'skillSlideIn 0.6s ease-out 2s both'
                 }}
+                className="project-card"
                   onMouseEnter={(e) => {
                     e.currentTarget.style.transform = 'translateY(-10px) scale(1.02)';
                     e.currentTarget.style.boxShadow = '0 20px 40px rgba(242, 78, 30, 0.3)';
@@ -388,20 +491,22 @@ export default function Home() {
                     flexDirection: 'column',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    padding: '2rem',
+                    padding: 'clamp(1rem, 4vw, 2rem)',
                     textAlign: 'center'
                   }}>
                     <h3 style={{
-                      fontSize: '1.8rem',
+                      fontSize: 'clamp(1.2rem, 4vw, 1.8rem)',
                       fontWeight: '700',
                       color: '#fff',
                       marginBottom: '1rem',
                       textShadow: '2px 2px 4px rgba(0,0,0,0.8)'
-                    }}>
+                    }}
+                    className="project-card"
+                    >
                       Creative Design Project
                     </h3>
                     <p style={{
-                      fontSize: '1rem',
+                      fontSize: 'clamp(0.9rem, 2.5vw, 1rem)',
                       color: 'rgba(255,255,255,0.9)',
                       lineHeight: '1.6',
                       textShadow: '1px 1px 2px rgba(0,0,0,0.8)',
@@ -411,16 +516,17 @@ export default function Home() {
                     </p>
                     <div
                       style={{
-                        padding: '0.5rem 1.5rem',
+                        padding: 'clamp(0.4rem 1rem, 2vw, 0.5rem 1.5rem)',
                         backgroundColor: 'rgba(242, 78, 30, 0.8)',
                         borderRadius: '25px',
-                        fontSize: '0.9rem',
+                        fontSize: 'clamp(0.8rem, 2vw, 0.9rem)',
                         fontWeight: '600',
                         color: 'white',
                         cursor: 'pointer',
                         transition: 'all 0.3s ease',
                         border: '2px solid rgba(242, 78, 30, 0.5)'
                       }}
+                      className="project-button"
                       onClick={(e) => {
                         e.stopPropagation();
                         openModal('/image.png');
@@ -474,7 +580,7 @@ export default function Home() {
             alignItems: 'center',
             justifyContent: 'center',
             animation: 'modalSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)'
-          }}>
+          }} className="modal-content">
             <img
               src={modalImage}
               alt="Project Preview"

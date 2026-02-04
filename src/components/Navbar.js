@@ -6,7 +6,7 @@ export default function Navbar({ currentPage }) {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: '1.2rem 3rem',
+    padding: 'clamp(0.8rem, 2vw, 1.2rem) clamp(1rem, 3vw, 3rem)',
     backgroundColor: 'rgba(0, 0, 0, 0.95)',
     backdropFilter: 'blur(20px)',
     position: 'sticky',
@@ -18,7 +18,7 @@ export default function Navbar({ currentPage }) {
   };
 
   const brandStyles = {
-    fontSize: '2rem', 
+    fontSize: 'clamp(1.2rem, 4vw, 2rem)', 
     fontWeight: '800',
     color: '#fff',
     letterSpacing: '1px',
@@ -29,7 +29,8 @@ export default function Navbar({ currentPage }) {
 
   const linksContainerStyles = {
     display: 'flex', 
-    gap: '1.5rem'
+    gap: 'clamp(0.8rem, 2vw, 1.5rem)',
+    flexWrap: 'wrap'
   };
 
   return (
@@ -43,10 +44,47 @@ export default function Navbar({ currentPage }) {
           0%, 100% { transform: translateY(0px); }
           50% { transform: translateY(-2px); }
         }
+        
+        /* Navbar Responsive */
+        @media (max-width: 768px) {
+          .navbar-mobile {
+            padding: 0.8rem 1rem !important;
+          }
+          .brand-mobile {
+            font-size: 1.4rem !important;
+          }
+          .nav-links {
+            gap: 1rem !important;
+          }
+          .nav-link {
+            font-size: 0.9rem !important;
+            padding: 0.4rem 0.8rem !important;
+          }
+        }
+        
+        @media (max-width: 480px) {
+          .navbar-mobile {
+            padding: 0.6rem 0.5rem !important;
+            flex-direction: column !important;
+            gap: 1rem !important;
+          }
+          .brand-mobile {
+            font-size: 1.2rem !important;
+          }
+          .nav-links {
+            gap: 0.8rem !important;
+            justify-content: center !important;
+          }
+          .nav-link {
+            font-size: 0.85rem !important;
+            padding: 0.3rem 0.6rem !important;
+          }
+        }
       `}</style>
-      <nav style={navbarStyles}>
+      <nav style={navbarStyles} className="navbar-mobile">
         <div 
           style={brandStyles}
+          className="brand-mobile"
           onMouseEnter={(e) => {
             e.target.style.animation = 'smoothGlow 1.5s ease-in-out infinite';
             e.target.style.transform = 'scale(1.05)';
@@ -58,7 +96,7 @@ export default function Navbar({ currentPage }) {
         >
           Sanskar Ashan
         </div>
-        <div style={linksContainerStyles}>
+        <div style={linksContainerStyles} className="nav-links">
           {['Home', 'About', 'Contact'].map((item, index) => {
             const href = item === 'Home' ? '/' : `/${item.toLowerCase()}`;
             const isActive = currentPage === item.toLowerCase() || (currentPage === 'home' && item === 'Home');
