@@ -82,15 +82,22 @@ export default function Contact() {
       `}</style>
       <main style={{
         minHeight: '100vh',
-        backgroundColor: '#1a1a1a',
-        position: 'relative'
+        background: 'linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%)',
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center'
       }}>
         <Navbar currentPage="contact" />
         <div style={{
-          maxWidth: '600px',
+          maxWidth: '800px',
           margin: '0 auto',
-          padding: 'clamp(1.5rem, 4vw, 4rem) clamp(0.5rem, 2vw, 2rem)',
-          textAlign: 'center'
+          padding: 'clamp(1rem, 3vw, 2rem) clamp(0.5rem, 2vw, 2rem)',
+          textAlign: 'center',
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center'
         }}
         className="contact-container"
         >
@@ -99,10 +106,10 @@ export default function Contact() {
           }}>
             <h1 style={{
               fontSize: 'clamp(2rem, 6vw, 3rem)',
-              marginBottom: '2rem',
-              color: '#ffd700',
+              marginBottom: '1rem',
+              color: '#64ffda',
               fontWeight: '700',
-              textShadow: '0 0 20px rgba(255, 215, 0, 0.5)'
+              textShadow: '0 0 20px rgba(100, 255, 218, 0.8)'
             }}
             className="contact-heading"
             >
@@ -114,11 +121,11 @@ export default function Contact() {
             animation: 'fadeInUp 1s ease-out 0.3s both'
           }}>
             <p style={{
-              fontSize: '1.2rem',
-              color: '#4ecdc4',
-              marginBottom: '4rem',
+              fontSize: '1.1rem',
+              color: '#ccd6f6',
+              marginBottom: '2.5rem',
               lineHeight: '1.6',
-              textShadow: '0 0 20px rgba(78, 205, 196, 0.8)'
+              textShadow: '0 0 20px rgba(204, 214, 246, 0.5)'
             }}>
               Get in touch for collaboration opportunities.
             </p>
@@ -126,8 +133,8 @@ export default function Contact() {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '2rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: '1.5rem',
             alignItems: 'center',
             maxWidth: '1000px',
             margin: '0 auto'
@@ -211,16 +218,16 @@ export default function Contact() {
                   <div style={{ flex: 1 }}>
                     <h3 style={{
                       margin: '0 0 0.3rem 0',
-                      color: 'white',
-                      fontSize: '1.2rem',
+                      color: '#ccd6f6',
+                      fontSize: '1.1rem',
                       fontWeight: '600'
                     }}>
                       {contact.title}
                     </h3>
                     <p style={{
                       margin: 0,
-                      color: 'rgba(255,255,255,0.8)',
-                      fontSize: '0.95rem',
+                      color: '#8892b0',
+                      fontSize: '0.9rem',
                       wordBreak: 'break-all'
                     }}>
                       {contact.info}
@@ -230,31 +237,31 @@ export default function Contact() {
               );
 
               const cardStyles = {
-                background: '#2a2a2a',
-                padding: '1.5rem 2rem',
+                background: 'linear-gradient(145deg, #112240 0%, #1d2951 100%)',
+                padding: '1.2rem 1.5rem',
                 borderRadius: '15px',
                 backdropFilter: 'blur(10px)',
-                border: '1px solid #333',
+                border: '1px solid rgba(100, 255, 218, 0.1)',
                 boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
                 animation: `slideInUp 1s ease-out ${contact.delay} both`,
                 transition: 'all 0.3s ease',
                 cursor: isClickable ? 'pointer' : 'default',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '1.5rem',
-                minHeight: '80px',
+                gap: '1.2rem',
+                minHeight: '70px',
                 textDecoration: 'none'
               };
 
               const handleMouseEnter = (e) => {
                 e.currentTarget.style.transform = 'translateY(-5px) scale(1.02)';
-                e.currentTarget.style.background = '#333';
-                e.currentTarget.style.boxShadow = '0 15px 40px rgba(0,0,0,0.4)';
+                e.currentTarget.style.background = 'linear-gradient(145deg, #1d2951 0%, #233554 100%)';
+                e.currentTarget.style.boxShadow = '0 15px 40px rgba(100, 255, 218, 0.2)';
               };
 
               const handleMouseLeave = (e) => {
                 e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                e.currentTarget.style.background = '#2a2a2a';
+                e.currentTarget.style.background = 'linear-gradient(145deg, #112240 0%, #1d2951 100%)';
                 e.currentTarget.style.boxShadow = '0 8px 32px rgba(0,0,0,0.3)';
               };
 

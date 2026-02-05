@@ -4,22 +4,26 @@ import Navbar from './Navbar'
 export default function About() {
   const mainStyles = {
     minHeight: '100vh',
-    backgroundColor: '#1a1a1a',
+    background: 'linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%)',
     position: 'relative'
   };
 
   const containerStyles = {
     maxWidth: '1200px',
     margin: '0 auto',
-    padding: 'clamp(1.5rem, 4vw, 4rem) clamp(0.5rem, 2vw, 2rem)'
+    padding: 'clamp(1rem, 3vw, 2rem) clamp(0.5rem, 2vw, 2rem)',
+    minHeight: 'calc(100vh - 80px)',
+    display: 'flex',
+    flexDirection: 'column',
+    justifyContent: 'center'
   };
 
   const contentStyles = {
     display: 'grid',
     gridTemplateColumns: '1fr 2fr',
-    gap: 'clamp(2rem, 5vw, 4rem)',
-    alignItems: 'start',
-    marginTop: '2rem'
+    gap: 'clamp(1.5rem, 4vw, 3rem)',
+    alignItems: 'center',
+    marginTop: '1rem'
   };
 
   const photoSectionStyles = {
@@ -119,9 +123,9 @@ export default function About() {
             <h1 style={{
               fontSize: 'clamp(2rem, 6vw, 3rem)',
               fontWeight: '800',
-              color: '#ffd700',
+              color: '#64ffda',
               marginBottom: '1rem',
-              textShadow: '0 0 20px rgba(255, 215, 0, 0.5)'
+              textShadow: '0 0 20px rgba(100, 255, 218, 0.8)'
             }}
             className="about-heading"
             >
@@ -129,7 +133,7 @@ export default function About() {
             </h1>
             <p style={{
               fontSize: 'clamp(1rem, 2.5vw, 1.2rem)',
-              color: '#4ecdc4',
+              color: '#ccd6f6',
               fontWeight: '500'
             }}
             className="about-subtitle"
@@ -185,14 +189,14 @@ export default function About() {
                 textAlign: 'center'
               }}>
                 <h3 style={{
-                  color: '#4ecdc4',
+                  color: '#64ffda',
                   fontSize: '1.3rem',
                   marginBottom: '0.5rem'
                 }}>
                   Frontend Developer & UI/UX Designer
                 </h3>
                 <p style={{
-                  color: '#999',
+                  color: '#8892b0',
                   fontSize: '1rem'
                 }}>
                   Currently Learning B.Voc in AI & ML
@@ -202,11 +206,11 @@ export default function About() {
 
             {/* Information Section */}
             <div style={infoSectionStyles}>
-              <div style={{ marginBottom: '3rem' }}>
+              <div style={{ marginBottom: '2rem' }}>
                 <h2 style={{
-                  fontSize: '2rem',
-                  color: '#ffd700',
-                  marginBottom: '1rem',
+                  fontSize: '1.8rem',
+                  color: '#64ffda',
+                  marginBottom: '0.8rem',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '10px'
@@ -214,14 +218,13 @@ export default function About() {
                   🎓 My Learning Journey
                 </h2>
                 <p style={{
-                  fontSize: '1.1rem',
-                  lineHeight: '1.8',
-                  color: '#e0e0e0',
-                  marginBottom: '1.5rem'
+                  fontSize: '1rem',
+                  lineHeight: '1.6',
+                  color: '#8892b0',
+                  marginBottom: '1rem'
                 }}>
                   I'm currently pursuing B.Voc in Artificial Intelligence & Machine Learning,
-                  diving deep into the fascinating world of AI technologies. This journey has
-                  opened my eyes to the endless possibilities of intelligent systems and data-driven solutions.
+                  diving deep into the fascinating world of AI technologies.
                 </p>
               </div>
 
