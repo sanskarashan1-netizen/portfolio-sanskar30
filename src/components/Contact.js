@@ -82,7 +82,7 @@ export default function Contact() {
       `}</style>
       <main style={{
         minHeight: '100vh',
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+        backgroundColor: '#1a1a1a',
         position: 'relative'
       }}>
         <Navbar currentPage="contact" />
@@ -100,9 +100,9 @@ export default function Contact() {
             <h1 style={{
               fontSize: 'clamp(2rem, 6vw, 3rem)',
               marginBottom: '2rem',
-              color: 'white',
+              color: '#ffd700',
               fontWeight: '700',
-              textShadow: '2px 2px 4px rgba(0,0,0,0.3)'
+              textShadow: '0 0 20px rgba(255, 215, 0, 0.5)'
             }}
             className="contact-heading"
             >
@@ -115,10 +115,10 @@ export default function Contact() {
           }}>
             <p style={{
               fontSize: '1.2rem',
-              color: 'rgba(255,255,255,0.9)',
+              color: '#4ecdc4',
               marginBottom: '4rem',
               lineHeight: '1.6',
-              textShadow: '1px 1px 2px rgba(0,0,0,0.2)'
+              textShadow: '0 0 20px rgba(78, 205, 196, 0.8)'
             }}>
               Get in touch for collaboration opportunities.
             </p>
@@ -230,12 +230,12 @@ export default function Contact() {
               );
 
               const cardStyles = {
-                background: 'rgba(255, 255, 255, 0.15)',
+                background: '#2a2a2a',
                 padding: '1.5rem 2rem',
                 borderRadius: '15px',
                 backdropFilter: 'blur(10px)',
-                border: '1px solid rgba(255,255,255,0.2)',
-                boxShadow: '0 8px 32px rgba(0,0,0,0.1)',
+                border: '1px solid #333',
+                boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
                 animation: `slideInUp 1s ease-out ${contact.delay} both`,
                 transition: 'all 0.3s ease',
                 cursor: isClickable ? 'pointer' : 'default',
@@ -248,14 +248,14 @@ export default function Contact() {
 
               const handleMouseEnter = (e) => {
                 e.currentTarget.style.transform = 'translateY(-5px) scale(1.02)';
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.25)';
-                e.currentTarget.style.boxShadow = '0 15px 40px rgba(0,0,0,0.2)';
+                e.currentTarget.style.background = '#333';
+                e.currentTarget.style.boxShadow = '0 15px 40px rgba(0,0,0,0.4)';
               };
 
               const handleMouseLeave = (e) => {
                 e.currentTarget.style.transform = 'translateY(0) scale(1)';
-                e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)';
-                e.currentTarget.style.boxShadow = '0 8px 32px rgba(0,0,0,0.1)';
+                e.currentTarget.style.background = '#2a2a2a';
+                e.currentTarget.style.boxShadow = '0 8px 32px rgba(0,0,0,0.3)';
               };
 
               if (isClickable) {
